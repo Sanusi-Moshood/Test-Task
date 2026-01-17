@@ -1,53 +1,73 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+import { MD3LightTheme, MD3Theme } from 'react-native-paper';
 
-import { Platform } from 'react-native';
+type BaseMD3Colors = typeof MD3LightTheme.colors;
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+export interface ExtendedMD3Colors extends BaseMD3Colors {
+  pink: string;
+  yellow: string;
+  surfaceDim: string;
+  surfaceBright: string;
+  surfaceContainerLowest: string;
+  surfaceContainerLow: string;
+  surfaceContainer: string;
+  surfaceContainerHigh: string;
+  surfaceContainerHighest: string;
+  primaryFixed: string;
+  onPrimaryFixed: string;
+  primaryFixedDim: string;
+  secondaryFixed: string;
+  onSecondaryFixed: string;
+  secondaryFixedDim: string;
+  tertiaryFixed: string;
+  onTertiaryFixed: string;
+  tertiaryFixedDim: string;
+  onPrimaryFixedVariant: string;
+  onSecondaryFixedVariant: string;
+  onTertiaryFixedVariant: string;
+}
 
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
-  },
+type MD3Fonts = typeof MD3LightTheme.fonts;
+
+export type AppTheme = Omit<MD3Theme, 'colors' | 'fonts'> & {
+  colors: ExtendedMD3Colors;
+  fonts: MD3Fonts;
+  fontsProminent: MD3Fonts;
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+export const theme: AppTheme = {
+  ...MD3LightTheme,
+  colors: {
+    ...MD3LightTheme.colors,
+
+    // Extended colors mapped to MD3 defaults
+    pink: MD3LightTheme.colors.primary,
+    yellow: MD3LightTheme.colors.secondary,
+
+    surfaceDim: MD3LightTheme.colors.surfaceVariant,
+    surfaceBright: MD3LightTheme.colors.surface,
+
+    surfaceContainerLowest: MD3LightTheme.colors.surface,
+    surfaceContainerLow: MD3LightTheme.colors.surfaceVariant,
+    surfaceContainer: MD3LightTheme.colors.surfaceVariant,
+    surfaceContainerHigh: MD3LightTheme.colors.surfaceVariant,
+    surfaceContainerHighest: MD3LightTheme.colors.surfaceVariant,
+
+    primaryFixed: MD3LightTheme.colors.primary,
+    onPrimaryFixed: MD3LightTheme.colors.onPrimary,
+    primaryFixedDim: MD3LightTheme.colors.primary,
+
+    secondaryFixed: MD3LightTheme.colors.secondary,
+    onSecondaryFixed: MD3LightTheme.colors.onSecondary,
+    secondaryFixedDim: MD3LightTheme.colors.secondary,
+
+    tertiaryFixed: MD3LightTheme.colors.tertiary,
+    onTertiaryFixed: MD3LightTheme.colors.onTertiary,
+    tertiaryFixedDim: MD3LightTheme.colors.tertiary,
+
+    onPrimaryFixedVariant: MD3LightTheme.colors.onPrimary,
+    onSecondaryFixedVariant: MD3LightTheme.colors.onSecondary,
+    onTertiaryFixedVariant: MD3LightTheme.colors.onTertiary,
   },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+  fonts: MD3LightTheme.fonts,
+  fontsProminent: MD3LightTheme.fonts,
+};
